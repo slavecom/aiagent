@@ -11,6 +11,60 @@
 @media(max-width:1050px){.shell{grid-template-columns:205px minmax(0,1fr)}.content{padding:25px 22px 50px}.top{padding:0 22px}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.history-layout{grid-template-columns:1fr}.detail{position:static}.event-list{max-height:470px}.hero{grid-template-columns:1fr}.trace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trace-col:nth-child(2):after{display:none}.stage{grid-template-columns:44px 1fr}.stage-actions{grid-column:2;flex-direction:row}.stage-actions select{max-width:190px}}
 @media(max-width:700px){.shell{display:block}.side{display:none}.top{position:static;height:auto;padding:15px;align-items:flex-start;flex-wrap:wrap}.mobile-nav{display:block;width:100%;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:white}.content{padding:22px 14px 50px}.headline{display:block}.headline .controls{margin-top:12px}.hero{padding:21px}.hero h2{font-size:24px}.g2,.g3,.network-row{grid-template-columns:1fr}.g4{gap:9px}.card{padding:15px}.stage{gap:10px}.stage-meta,.form-grid,.diff{grid-template-columns:1fr}.stage-actions{flex-wrap:wrap}.filters{grid-template-columns:1fr 1fr}.filters>*:first-child{grid-column:1/-1}.trace-grid{grid-template-columns:1fr}.trace-col:after{display:none}.module{grid-template-columns:1fr;gap:8px}.top-right .btn{font-size:12px;padding:6px 9px}.modal-body{padding:16px}.modal-head,.modal-foot{padding:14px 16px}.table-wrap{font-size:13px}.hero-status{min-width:0}}
 @media print{.shell{display:block}.side,.top,.mobile-nav,.btn,.filters,.toast,dialog{display:none!important}.content{padding:0}.page{display:block!important;break-before:page}.page:first-child{break-before:auto}.card,.flowstep,.stage,.prompt-card{break-inside:avoid}.hero{background:white;color:var(--ink);border:1px solid #bbb}.hero p,.hero-status .muted,.hero .eyebrow{color:var(--ink)}.event-list{max-height:none;overflow:visible}.history-layout{display:block}.detail{position:static}.flowline{overflow:visible;flex-wrap:wrap}.trace-grid{grid-template-columns:repeat(4,1fr)}}
+/* Development lineage board — topic/workstream swimlanes, chronological history */
+.development-flow{border:1px solid var(--line);border-radius:13px;background:white;box-shadow:var(--shadow);overflow:hidden}
+.flow-toolbar{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.flow-toolbar .controls{gap:6px}.flow-toolbar select{width:auto;max-width:230px;font-size:13px;padding:6px 9px}.flow-toolbar input{width:190px;font-size:13px;padding:6px 9px}.flow-toolbar .btn{padding:6px 10px}.flow-toolbar .zoom-level{font-size:12px;min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+.flow-legend{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 15px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.flow-legend .lg{height:9px;width:9px;display:inline-block;border-radius:2px;margin-right:4px}.lg.goal{background:#335caa}.lg.decision{background:#d49126}.lg.prompt{background:#7864ce}.lg.task{background:#287f95}.lg.verification{background:#168769}.lg.next{border:1px dashed #7d8ba0;background:white}
+.flow-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;min-width:0}
+.flow-viewport{overflow:auto;max-height:690px;min-height:405px;background-color:#f5f8fc;background-image:radial-gradient(#c6d1e1 0.8px,transparent .8px);background-size:17px 17px;overscroll-behavior:contain;scrollbar-gutter:stable}
+.flow-canvas{display:grid;gap:18px;min-width:100%;width:max-content;padding:18px 22px 25px;zoom:.85;align-content:start}
+.flow-topic-group{display:grid;grid-template-columns:175px minmax(max-content,1fr);align-items:stretch;gap:22px;padding:0 0 17px;border-bottom:1px solid #cad7e5;width:100%;position:relative}
+.flow-topic-group:last-child{border-bottom:0;padding-bottom:0}
+.flow-topic{align-self:start;background:#245bd5;color:white;padding:12px 13px;border-radius:8px;position:relative;width:175px;box-shadow:0 2px 5px #173f9c1f}
+.flow-topic b{display:block;font-size:15px;line-height:1.4}
+.flow-topic span{display:block;color:#dce9ff;font-size:11px;margin-top:5px}
+.flow-topic:after{content:"";position:absolute;right:-15px;top:27px;width:15px;border-top:2px solid #8ea8cc}
+.flow-lanes{display:grid;gap:16px;position:relative;border-left:2px solid #9eb5d1;padding-left:25px;min-width:0}
+.flow-lane{position:relative;display:flex;align-items:flex-start;gap:27px;min-width:max-content}
+.flow-lane:before{content:"";position:absolute;left:-26px;top:27px;width:24px;border-top:2px solid #9eb5d1}
+.flow-work{width:184px;min-width:184px;background:#fff;border:1px solid #c6d4e4;border-left:4px solid #344b69;padding:10px 11px;border-radius:8px;text-align:left;box-shadow:0 2px 4px #172d4810;min-height:95px;position:relative}
+.flow-work b{display:block;font-size:14px;line-height:1.35;margin:5px 0 8px}
+.flow-work-actions{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:7px}
+.flow-work-add{font-size:11px;color:#225ac9;border:0;background:transparent;font-weight:750;padding:3px}
+.flow-card{width:237px;min-width:237px;min-height:154px;background:#fff;border:1px solid #ccd8e5;border-left:4px solid var(--edge,#9daec1);border-radius:8px;padding:10px 12px;box-shadow:0 2px 5px #2032480b;text-align:left;color:var(--ink);position:relative;cursor:pointer;transition:box-shadow .1s,border-color .1s}
+.flow-card:hover{box-shadow:0 0 0 2px #a7bdf1}
+.flow-card.selected{box-shadow:0 0 0 3px #2b61d4;background:#f4f8ff}
+.flow-card.in-lineage:not(.selected){box-shadow:0 0 0 2px #80a1dc}
+.flow-card .flow-card-top{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:4px;align-items:flex-start;margin-bottom:6px}
+.flow-card h3{font-size:14px;line-height:1.4;margin:0 0 5px;overflow-wrap:anywhere}
+.flow-card p{font-size:12px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#42546c;margin:7px 0}
+.flow-card .flow-meta{font-size:11px;line-height:1.35;color:#415875;overflow-wrap:anywhere}
+.flow-card .flow-ref{font-size:11px;color:#126d61;overflow-wrap:anywhere;display:block;margin-top:6px}
+.flow-card .tag{font-size:10px;padding:3px 6px}.flow-card[data-kind="goal"]{--edge:#335caa}.flow-card[data-kind="dialogue"]{--edge:#b18a42}.flow-card[data-kind="decision"]{--edge:#d49126}.flow-card[data-kind="prompt"]{--edge:#7864ce}.flow-card[data-kind="task"]{--edge:#287f95}.flow-card[data-kind="verification"]{--edge:#168769}
+.flow-work:after,.flow-card:not(:last-child):after{content:"";position:absolute;right:-26px;top:24px;width:25px;border-top:2px solid #829dbf}
+.flow-work:before,.flow-card:not(:last-child):before{content:"";position:absolute;right:-26px;top:20px;border-left:6px solid #829dbf;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.flow-card.pending{width:205px;min-width:205px;background:#f9fbff;border:1px dashed #a0aec2;box-shadow:none;color:#4d607a;cursor:default;min-height:95px}
+.flow-card.pending h3{margin:6px 0 0;font-size:13px;font-weight:650}
+.flow-card.pending:hover{box-shadow:none}
+.flow-pane{border-left:1px solid var(--line);background:white;padding:16px;min-width:0;max-height:690px;overflow:auto}
+.flow-pane h3{font-size:16px;margin:7px 0;line-height:1.45}
+.flow-pane .pane-description{font-size:13px;color:#35485f;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.flow-pane .pane-kv{display:grid;grid-template-columns:69px 1fr;gap:7px;padding:10px 0;font-size:12px;border-bottom:1px solid #e5eaf1}.flow-pane .pane-kv b{color:var(--muted)}
+.flow-pane .pane-diff{border:1px solid #e0e6f0;border-radius:8px;margin:10px 0;overflow:hidden;font-size:12px}
+.flow-pane .pane-diff div{padding:10px;white-space:pre-wrap;overflow-wrap:anywhere}.flow-pane .pane-diff div:first-child{background:#fff3f3}.flow-pane .pane-diff div:last-child{background:#edf8f2;border-top:1px solid #e0e6f0}.flow-pane .pane-diff strong{display:block;margin-bottom:5px}
+.flow-pane .pane-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.flow-pane a{font-size:12px;overflow-wrap:anywhere}
+.flow-lineage-box{padding:14px 17px;border-top:1px solid var(--line);background:#fff}
+.flow-lineage-box .lineage{margin:8px 0}
+.flow-empty{padding:30px;color:var(--muted);font-size:14px}
+.flow-op{margin-top:24px;border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}
+.flow-op summary{font-size:16px;font-weight:750;cursor:pointer;padding:16px 18px;display:list-item}
+.flow-op .flow-op-body{padding:0 17px 17px}
+@media(min-width:1600px){.flow-layout{grid-template-columns:minmax(0,1fr) 335px}}
+@media(max-width:1230px){.flow-layout{grid-template-columns:1fr}.flow-pane{border-left:0;border-top:1px solid var(--line);max-height:none}.flow-viewport{max-height:650px}}
+@media(max-width:700px){.flow-toolbar{padding:12px}.flow-toolbar input{max-width:100%;width:155px}.flow-toolbar select{max-width:180px}.flow-viewport{max-height:540px}.flow-canvas{padding:14px 15px}.flow-pane{padding:14px}.flow-legend{gap:6px}}
 </style>
 </head>
 <body>
@@ -25,9 +79,9 @@
    <a href="#development"><span class="num">04</span> 에이전트 개발</a>
    <a href="#curriculum"><span class="num">05</span> 교육과정 전환</a>
    <a href="#prompts"><span class="num">06</span> 목적·프롬프트 이력</a>
-   <a href="#trace"><span class="num">07</span> 배치·변경 추적 맵</a>
+   <a href="#trace"><span class="num">07</span> 개발 배치 플로우</a>
   </nav>
-  <div class="side-foot"><strong>공개 설계 스냅샷 · v0.1.1</strong>GitHub 기준 데이터<br>로컬 변경은 초안 · JSON으로 백업</div>
+  <div class="side-foot"><strong>공개 설계 스냅샷 · v0.2</strong>GitHub 기준 데이터<br>로컬 변경은 초안 · JSON으로 백업</div>
  </aside>
  <main class="main">
   <header class="top"><div><strong id="crumb">전체 개요</strong><div class="tiny">itedunet / AI 광고팀 구축 프로젝트</div></div>
@@ -101,11 +155,17 @@
     <div class="section"><div class="section-head"><h2>변경 기록 규정</h2></div><div class="card"><div class="grid g2"><div><h3>변경 전</h3><ul class="clean"><li>목적 ID·관련 단계·기존 규칙 ID</li><li>실제 사용 중인 프롬프트 전문 및 버전</li><li>변경 근거: 사용자 발언, 평가 결과, 반론</li></ul></div><div><h3>변경 후</h3><ul class="clean"><li>수정 프롬프트 전문·버전 및 영향 범위</li><li>검증할 시험, 결과 링크, 승인 여부</li><li>이전 기록을 수정하지 않고 부모 ID로 연결</li></ul></div></div></div></div>
    </section>
    <section class="page" id="trace">
-    <div class="headline"><div><div class="eyebrow">BATCH FLOW &amp; TRACEABILITY</div><h1>배치·변경 추적 맵</h1><p class="lede">운영할 광고 배치의 예정 흐름과 실제 설계 변경의 계보를 분리합니다. 기록을 선택하면 부모·후속 기록, 발신자·수신자, 수정 이유와 원문을 추적할 수 있습니다.</p></div><button class="btn primary" data-add="general">+ 대화·결정·작업 기록</button></div>
-    <div class="section" style="margin-top:0"><div class="section-head"><h2>운영 배치 흐름 (예정)</h2><span class="tag amber">자동 실행 미구축</span></div><div class="flowline" id="batchFlow"></div><div class="grid g2" style="margin-top:10px"><div class="card"><h3>일일 운영</h3><p>다음 날 테마에 맞는 후보 3~5개를 Gemini가 조사 → 각 매체에 적합한 소재를 토론하고 합의 → 제작·검수·승인 대기. 회의 중 10분·그 외 1시간 간격 조회는 제안이며 실제 능력 검증 후 확정.</p></div><div class="card"><h3>주간 점검</h3><p>요일 주제별 소재의 적합성, 글 구성·디자인 규정, 성과 지표와 개선점을 함께 검토. 다음 주 후보 조사의 기준을 변경 이력으로 남김. 발행 건수 기준·구체 시간은 확정 전.</p></div></div>
-    <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>요일</th><th>콘텐츠 테마 후보</th><th>선정 및 검증 기준</th></tr></thead><tbody id="themes"></tbody></table></div></div>
-    <div class="section"><div class="section-head"><h2>실제 설계 의사결정 맵</h2><span class="tiny">4개 열 = 기록 분류 · 아래 화살표 = 선택된 부모 경로</span></div><div class="trace-board"><div id="traceGrid" class="trace-grid"></div><hr class="divider"><h3>선택한 기록까지의 목적·변경 계보</h3><div id="lineage" class="lineage"></div><div id="childrenLine" class="tiny"></div></div></div>
-    <div class="section" id="historySection"><div class="section-head"><h2>전체 변경·대화 요약 기록</h2><span class="tiny" id="eventCount"></span></div><div class="filters"><input type="search" id="search" placeholder="기록 ID, 키워드, 근거 검색" aria-label="기록 검색"><select id="typeFilter" aria-label="기록 유형"></select><select id="agentFilter" aria-label="에이전트 필터"></select><select id="stageFilter" aria-label="단계 필터"></select></div><div class="history-layout"><div id="eventList" class="event-list"></div><div id="eventDetail" class="card detail" aria-live="polite"></div></div></div>
+    <div class="headline"><div><div class="eyebrow">DEVELOPMENT LINEAGE</div><h1>개발 배치 플로우</h1><p class="lede">주제별 개발 작업을 왼쪽에서 오른쪽으로 연결합니다. 각 카드에는 당시 논의·결정·프롬프트 수정·검증 내용이 남고, 실선은 작업별 누적 순서, 카드의 근거 ID는 실제 변경의 부모 기록을 뜻합니다.</p></div><button class="btn primary" data-add="general">+ 대화·결정·작업 기록</button></div>
+    <div class="development-flow">
+     <div class="flow-toolbar"><div class="controls"><select id="flowTopicFilter" aria-label="개발 주제 필터"></select><input id="flowSearch" type="search" placeholder="개발 작업·기록 검색" aria-label="개발 흐름 검색"><button class="btn small" id="flowReset">전체 주제</button></div><div class="controls"><button class="btn small" id="flowMinus" aria-label="축소">−</button><span class="zoom-level" id="flowZoomText">85%</span><button class="btn small" id="flowPlus" aria-label="확대">+</button><button class="btn small" id="flowFit">전체 맞춤</button><button class="btn small" id="flowFocus">선택 기록 위치</button></div></div>
+     <div class="flow-legend"><span><i class="lg goal"></i>목적</span><span><i class="lg decision"></i>결정·논의</span><span><i class="lg prompt"></i>프롬프트</span><span><i class="lg task"></i>작업</span><span><i class="lg verification"></i>검증</span><span><i class="lg next"></i>다음 확인(예정)</span><span id="flowCounts" style="margin-left:auto"></span></div>
+     <div class="flow-layout"><div class="flow-viewport" id="flowViewport" tabindex="0" aria-label="개발 배치 플로우; 가로 및 세로 스크롤"><div class="flow-canvas" id="traceGrid"></div></div><aside id="flowInspector" class="flow-pane" aria-live="polite"></aside></div>
+     <div class="flow-lineage-box"><h3>선택 기록의 실제 부모 계보</h3><div id="lineage" class="lineage"></div><div id="childrenLine" class="tiny"></div></div>
+    </div>
+    <div class="callout" style="margin-top:12px">카드를 누르면 오른쪽 상세에서 변경 전후와 검증 상태를 볼 수 있습니다. 새로 추가한 기록은 기존 카드에 연결되는 로컬 초안입니다. 공개 가능한 요약을 검토한 뒤 GitHub 데이터에 등록하고 스냅샷을 다시 배포합니다.</div>
+    <details class="flow-op"><summary>참고 · 일일 광고 운영 배치 흐름 (구축 예정)</summary><div class="flow-op-body"><div class="flowline" id="batchFlow"></div><div class="grid g2" style="margin-top:10px"><div class="card"><h3>일일 운영</h3><p>다음 날 테마에 맞는 후보 3~5개를 Gemini가 조사 → 각 매체에 적합한 소재를 토론하고 합의 → 제작·검수·승인 대기. 회의 중 10분·그 외 1시간 간격 조회는 제안이며 실제 능력 검증 후 확정.</p></div><div class="card"><h3>주간 점검</h3><p>요일 주제별 소재의 적합성, 글 구성·디자인 규정, 성과 지표와 개선점을 함께 검토. 다음 주 후보 조사의 기준을 변경 이력으로 남김. 발행 건수 기준·구체 시간은 확정 전.</p></div></div><div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>요일</th><th>콘텐츠 테마 후보</th><th>선정 및 검증 기준</th></tr></thead><tbody id="themes"></tbody></table></div></div></details>
+    
+<div class="section" id="historySection"><div class="section-head"><h2>전체 변경·대화 요약 기록</h2><span class="tiny" id="eventCount"></span></div><div class="filters"><input type="search" id="search" placeholder="기록 ID, 키워드, 근거 검색" aria-label="기록 검색"><select id="typeFilter" aria-label="기록 유형"></select><select id="agentFilter" aria-label="에이전트 필터"></select><select id="stageFilter" aria-label="단계 필터"></select></div><div class="history-layout"><div id="eventList" class="event-list"></div><div id="eventDetail" class="card detail" aria-live="polite"></div></div></div>
     <div class="section"><div class="section-head"><h2>이력 데이터 구조 (향후 서버 연동)</h2></div><div class="grid g2"><div class="card"><h3>변경 이벤트</h3><pre class="code">{
   "id": "EV-...",
   "parent": "EV-...",
@@ -131,6 +191,7 @@
 <label class="field full">제목<input name="title" required maxlength="130" placeholder="예: 버드 메일 중계 시험 결과"></label>
 <label class="field">기록 유형<select name="kind" id="formKind"></select></label><label class="field">연결할 작업 단계<select name="stage" id="formStage"></select></label>
 <label class="field">발신자 / 변경 제안자<select name="from" id="formFrom"></select></label><label class="field">수신자 / 영향 대상<select name="to" id="formTo"></select></label>
+<label class="field full">연결할 개발 작업<select name="workstream" id="formWorkstream"></select></label>
 <label class="field full">부모 기록 (이 변경의 근거)<select name="parent" id="formParent"></select></label>
 <label class="field">상태<select name="status"><option>제안</option><option>확인</option><option>합의</option><option>검증 대기</option><option>검증 통과</option><option>실패</option><option>보류</option></select></label>
 <label class="field">배치 / 작업 ID (있을 때)<input name="run" placeholder="AD-YYYYMMDD-01"></label>
@@ -882,20 +943,216 @@ const BASE_EVENTS=[
     "source": "GitHub 저장소 공개 상태 확인; 원문 및 인증정보는 게시하지 않음.",
     "evidence": "초기 파일 등록 작업. Pages 배포와 운영 시스템은 별도 검증.",
     "group": 3
+  },
+  {
+    "id": "EV-019",
+    "parent": "EV-018",
+    "kind": "decision",
+    "stage": "S00",
+    "from": "원장",
+    "to": "GPT / Codex",
+    "title": "배치 플로우를 주제별 개발 이력 지도로 개편",
+    "status": "확인",
+    "date": "2026-12-31",
+    "run": "DESIGN-v0.2",
+    "version": "v0.2",
+    "reason": "개발의 과정 자체를 주제별로 살펴볼 수 있도록 작업 단위마다 논의, 결정, 프롬프트 수정, 검증, 다음 작업을 시간순 카드로 연결할 필요가 있다.",
+    "before": "목적·대화·결정·실행을 각각 네 개 분류 열에 묶어 표시",
+    "after": "주제 → 세부 개발 작업 → 실제 변경 이력 카드 → 다음 확인. 변경 카드에서 직접 원인·전후 프롬프트·검증·후속 이력 확인.",
+    "source": "2026-12-31 사용자 제공 참고 화면 및 개발 이력 추적 요구의 공개 요약. 원본 대화 및 스크린샷 미공개.",
+    "evidence": "개발 이력 지도 개편을 요청받음. 공개 설계에서 카드 연결 및 새 기록의 로컬 추가 기능을 검증할 예정.",
+    "group": 3,
+    "workstream": "WS-02"
   }
 ];
+const DEVFLOW={
+  "schemaVersion": 1,
+  "title": "개발 배치 플로우",
+  "topics": [
+    {
+      "id": "TOP-01",
+      "title": "프로젝트 목적 · 설계 관리",
+      "description": "무엇을 만들고 왜 바꾸는지",
+      "workstreams": [
+        {
+          "id": "WS-01",
+          "title": "브랜드·콘텐츠 목적",
+          "stage": "S00",
+          "eventIds": [
+            "EV-001",
+            "EV-007"
+          ],
+          "next": "목적과 요일별 콘텐츠 기준 최종 확인"
+        },
+        {
+          "id": "WS-02",
+          "title": "개발 추적 · 교육과정",
+          "stage": "S00",
+          "eventIds": [
+            "EV-014",
+            "EV-017",
+            "EV-018",
+            "EV-019"
+          ],
+          "next": "원장 검토 후 설계 기준선 확정"
+        }
+      ]
+    },
+    {
+      "id": "TOP-02",
+      "title": "에이전트 역할",
+      "description": "담당과 작업 범위 결정",
+      "workstreams": [
+        {
+          "id": "WS-03",
+          "title": "채널 역할 · GPT 이미지",
+          "stage": "S00",
+          "eventIds": [
+            "EV-002",
+            "EV-003"
+          ],
+          "next": "모든 담당자 입력·출력·권한 재검토"
+        },
+        {
+          "id": "WS-04",
+          "title": "Claude 토론 정리",
+          "stage": "S04",
+          "eventIds": [
+            "EV-004",
+            "EV-016"
+          ],
+          "next": "제안 프롬프트를 검증하고 배포 여부 결정"
+        }
+      ]
+    },
+    {
+      "id": "TOP-03",
+      "title": "브랜드 · 블로그 디자인",
+      "description": "참고 사례에서 시안·규정으로",
+      "workstreams": [
+        {
+          "id": "WS-05",
+          "title": "네이버 블로그 벤치마킹",
+          "stage": "S01",
+          "eventIds": [
+            "EV-013"
+          ],
+          "next": "실제 운영 블로그 10~15개 추가 조사 및 비교"
+        },
+        {
+          "id": "WS-06",
+          "title": "브랜드 표기 · 이미지 규정",
+          "stage": "S02",
+          "eventIds": [
+            "EV-012",
+            "EV-015"
+          ],
+          "next": "시안 3종 및 PC·모바일 디자인 가이드"
+        }
+      ]
+    },
+    {
+      "id": "TOP-04",
+      "title": "연결 · 협업 규약",
+      "description": "실제 연결과 메시지 구별 검증",
+      "workstreams": [
+        {
+          "id": "WS-07",
+          "title": "Slack 식별 · 메시지",
+          "stage": "S04",
+          "eventIds": [
+            "EV-005"
+          ],
+          "next": "메시지 서명·발신·수신·중복 방지 시험"
+        },
+        {
+          "id": "WS-08",
+          "title": "버드 연결 · 메일 대안",
+          "stage": "S03",
+          "eventIds": [
+            "EV-011"
+          ],
+          "next": "메일 수신·비공개 초안·회신 시험"
+        }
+      ]
+    },
+    {
+      "id": "TOP-05",
+      "title": "콘텐츠 운영 · 승인",
+      "description": "소재 토론과 게시 전 검수",
+      "workstreams": [
+        {
+          "id": "WS-09",
+          "title": "리서치 · 일일/주간 점검",
+          "stage": "S05",
+          "eventIds": [
+            "EV-008",
+            "EV-009"
+          ],
+          "next": "후보 선정·토론·반론·정리 파일럿"
+        },
+        {
+          "id": "WS-10",
+          "title": "대표 승인 · 시안 수정",
+          "stage": "S06",
+          "eventIds": [
+            "EV-006"
+          ],
+          "next": "미승인 게시 차단 및 승인 버전 확인"
+        },
+        {
+          "id": "WS-11",
+          "title": "일일 배치 · 성과 평가",
+          "stage": "S07",
+          "eventIds": [],
+          "next": "콘텐츠 초안·품질 검수·승인 후 운영 파일럿"
+        }
+      ]
+    },
+    {
+      "id": "TOP-06",
+      "title": "실행 환경 · 이전",
+      "description": "서버와 환경 독립성 확보",
+      "workstreams": [
+        {
+          "id": "WS-12",
+          "title": "M1 시험 후 N100 이전",
+          "stage": "S03",
+          "eventIds": [
+            "EV-010"
+          ],
+          "next": "CLI 환경, 권한, 복원·이전 조건 확인"
+        }
+      ]
+    },
+    {
+      "id": "TOP-07",
+      "title": "교육과정 전환",
+      "description": "개발 기록을 학습 자료로 재구성",
+      "workstreams": [
+        {
+          "id": "WS-13",
+          "title": "학습 모듈 · 실습 평가",
+          "stage": "S09",
+          "eventIds": [],
+          "next": "검증된 개발 사례를 비식별화하여 수업화"
+        }
+      ]
+    }
+  ]
+};
 const PEOPLE=["원장","GPT / Codex","Claude","Gemini","뮤즈","버드","피클","전체","Gemini · 전체","버드 · GPT / Codex","GPT / Codex · 전체","시스템"];
 const STATUSES=["대기","진행 중","검증 대기","완료","보류"];
-const PAGES=[["overview","전체 개요"],["roadmap","구축 진행 단계"],["agents","에이전트 구성도"],["development","에이전트 개발"],["curriculum","교육과정 전환"],["prompts","목적·프롬프트 이력"],["trace","배치·변경 추적 맵"]];
+const PAGES=[["overview","전체 개요"],["roadmap","구축 진행 단계"],["agents","에이전트 구성도"],["development","에이전트 개발"],["curriculum","교육과정 전환"],["prompts","목적·프롬프트 이력"],["trace","개발 배치 플로우"]];
 const KEY="itedunet-ad-team-design-public-v01";
 let state={schemaVersion:1,events:structuredClone(BASE_EVENTS),stageStatus:Object.fromEntries(STAGES.map(s=>[s.id,s.status]))};
-let selected="EV-017", storageGood=true, savedBefore=false;
+let selected=BASE_EVENTS.at(-1)?.id||"EV-017", storageGood=true, savedBefore=false;
 function validate(d){
  if(!d||d.schemaVersion!==1||!Array.isArray(d.events)||!d.stageStatus||d.events.length>10000)throw Error("지원하지 않는 JSON 형식입니다.");
  const ids=new Set();
  for(const x of d.events){
   if(!x||typeof x.id!=="string"||!x.id||ids.has(x.id)||!Object.hasOwn(TYPES,x.kind)||!STAGES.some(s=>s.id===x.stage)||typeof x.title!=="string"||typeof x.reason!=="string"||typeof x.from!=="string"||typeof x.to!=="string")throw Error("이벤트 형식 또는 ID가 올바르지 않습니다.");
-  for(const k of ["parent","status","date","run","promptId","version","before","after","source","evidence"])if(x[k]!=null&&typeof x[k]!=="string")throw Error("이벤트 필드 형식이 올바르지 않습니다.");
+  for(const k of ["parent","status","date","run","promptId","version","before","after","source","evidence","workstream"])if(x[k]!=null&&typeof x[k]!=="string")throw Error("이벤트 필드 형식이 올바르지 않습니다.");
   ids.add(x.id);
  }
  if(BASE_EVENTS.some(b=>!ids.has(b.id)))throw Error("초기 기준선의 기록이 누락되어 있습니다.");
@@ -918,7 +1175,7 @@ function nowKST(){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul",
 function newId(){let id;do{id="EV-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}while(getEvent(id));return id}
 function flowHTML(list){return list.map((f,i)=>'<div class="flowstep '+(f[3]||"")+'"><span class="tiny">'+E(f[1])+'</span><b>'+E(f[0])+'</b><small>'+E(f[2])+'</small></div>').join("")}
 function initStatic(){
- $("#mobileNav").innerHTML=opts(PAGES);$("#typeFilter").innerHTML=opts(Object.entries(TYPES),"전체 유형");$("#agentFilter").innerHTML=opts(PEOPLE,"전체 에이전트");$("#stageFilter").innerHTML=opts(STAGES.map(s=>[s.id,s.id+" "+s.name]),"전체 단계");
+ $("#mobileNav").innerHTML=opts(PAGES);$("#flowTopicFilter").innerHTML=opts(DEVFLOW.topics.map(t=>[t.id,t.title]),"전체 주제");$("#formWorkstream").innerHTML=opts(workstreams().map(w=>[w.id,w.id+" "+w.title]),"부모 기록 / 단계로 자동 연결");$("#typeFilter").innerHTML=opts(Object.entries(TYPES),"전체 유형");$("#agentFilter").innerHTML=opts(PEOPLE,"전체 에이전트");$("#stageFilter").innerHTML=opts(STAGES.map(s=>[s.id,s.id+" "+s.name]),"전체 단계");
  $("#formKind").innerHTML=opts(Object.entries(TYPES));$("#formStage").innerHTML=opts(STAGES.map(s=>[s.id,s.id+" "+s.name]));$("#formFrom").innerHTML=opts(PEOPLE);$("#formTo").innerHTML=opts(PEOPLE);
  $("#overviewFlow").innerHTML=flowHTML(FLOW);$("#batchFlow").innerHTML=flowHTML(FLOW);
  $("#themes").innerHTML=THEMES.map(t=>"<tr>"+t.map(a=>"<td>"+E(a)+"</td>").join("")+"</tr>").join("");
@@ -951,16 +1208,70 @@ function renderPrompts(){
  $("#promptDiffList").innerHTML=changes.length?changes.map(e=>'<div class="card"><div class="controls">'+tag(e.promptId||"프롬프트","blue")+tag(e.version||"버전 미기입")+tag(e.status,tone(e.status))+'</div><h3 style="margin-top:9px">'+E(e.title)+'</h3><p class="subtle">'+E(e.from)+' → '+E(e.to)+' · '+E(e.reason)+'</p><div class="diff"><div class="before"><b>수정 전</b><pre>'+E(e.before||"원문 미입력")+'</pre></div><div class="after"><b>수정 후</b><pre>'+E(e.after||"원문 미입력")+'</pre></div></div><p class="tiny" style="margin-top:11px">부모: '+(e.parent?idButton(e.parent):"없음")+' · '+idButton(e.id,"근거 및 검증 보기")+'</p></div>').join(""):'<div class="empty">프롬프트 변경 기록이 없습니다.</div>';
 }
 function groupOf(x){if(Number.isInteger(x.group)&&x.group>=0&&x.group<=3)return x.group;return x.kind==="goal"?0:x.kind==="dialogue"?1:x.kind==="decision"?2:3;}
+let flowZoom=.85;
+const workstreams=()=>DEVFLOW.topics.flatMap(t=>t.workstreams.map(w=>({...w,topic:t.id})));
+function flowAssignments(){
+ const ws=workstreams(), known=new Set(ws.map(w=>w.id)), mapped=new Map();
+ for(const w of ws) for(const id of w.eventIds) mapped.set(id,w.id);
+ for(const e of state.events) if(e.workstream&&known.has(e.workstream)) mapped.set(e.id,e.workstream);
+ function resolve(e,seen=new Set()){
+  if(mapped.has(e.id))return mapped.get(e.id);
+  if(seen.has(e.id))return "UNASSIGNED";
+  seen.add(e.id);
+  const parent=getEvent(e.parent);
+  const inherited=parent?resolve(parent,seen):null;
+  const work=ws.find(w=>w.id===inherited&&w.stage===e.stage)||ws.find(w=>w.stage===e.stage);
+  const result=work?.id||inherited||"UNASSIGNED";mapped.set(e.id,result);return result;
+ }
+ for(const e of state.events)resolve(e);
+ return mapped;
+}
+function flowAncestors(current){
+ const result=[];let n=current;const seen=new Set();
+ while(n&&!seen.has(n.id)){seen.add(n.id);result.unshift(n);n=getEvent(n.parent);}
+ return result;
+}
+function flowZoomSet(v){
+ flowZoom=Math.max(.4,Math.min(1.25,Math.round(v*100)/100));
+ $("#traceGrid").style.zoom=flowZoom;$("#flowZoomText").textContent=Math.round(flowZoom*100)+"%";
+}
+function flowInspector(current,assigned){
+ if(!current){$("#flowInspector").innerHTML='<h3>기록 상세</h3><p class="subtle">카드를 선택하세요.</p>';return;}
+ const w=workstreams().find(x=>x.id===assigned.get(current.id)),stage=STAGES.find(x=>x.id===current.stage),p=getEvent(current.parent);
+ const canonical=BASE_EVENTS.some(e=>e.id===current.id);
+ const kids=state.events.filter(e=>e.parent===current.id);
+ const link=canonical?'<a href="https://github.com/slavecom/aiagent/blob/main/data/events/'+encodeURIComponent(current.id)+'.json" target="_blank" rel="noopener noreferrer">GitHub 기준 기록 열기</a>':tag("로컬 초안","amber");
+ $("#flowInspector").innerHTML='<div class="controls">'+tag(TYPES[current.kind],"blue")+tag(current.status,tone(current.status))+'</div><h3>'+E(current.title)+'</h3><p class="tiny mono">'+E(current.id)+' · '+E(current.date)+'</p><div class="pane-kv"><b>개발 작업</b><span>'+E(w?.title||"미분류")+'</span><b>진행 단계</b><span>'+E(current.stage+" "+(stage?.name||""))+'</span><b>대화 방향</b><span>'+E(current.from)+' → '+E(current.to)+'</span><b>근거 기록</b><span>'+(p?'<button class="link-btn" data-map-event="'+E(p.id)+'">'+E(p.id+" "+p.title)+'</button>':"시작점")+'</span>'+(current.promptId?'<b>프롬프트</b><span>'+E(current.promptId+" "+(current.version||""))+'</span>':"")+'</div><h3 style="font-size:14px;margin-top:12px">변경 이유</h3><div class="pane-description">'+E(current.reason)+'</div>'+(current.before||current.after?'<div class="pane-diff"><div><strong>수정 전</strong>'+E(current.before||"미확인")+'</div><div><strong>수정 후</strong>'+E(current.after||"미확인")+'</div></div>':"")+'<h3 style="font-size:14px">검증 및 다음 행동</h3><div class="pane-description">'+E(current.evidence||"미기입")+'</div><p class="tiny">'+E(current.source||"근거 미기입")+'</p><div class="pane-actions">'+link+'<button class="btn small" data-child="'+E(current.id)+'">+ 후속 기록</button><button class="btn small" data-review="'+E(current.id)+'">검토 요청 기록</button></div><hr class="divider"><div class="tiny"><b>직접 후속 기록</b><br>'+(kids.length?kids.map(c=>'<button class="link-btn" data-map-event="'+E(c.id)+'">'+E(c.id+" "+c.title)+'</button>').join("<br>"):"아직 없음")+'</div>';
+}
 function renderMap(){
- const headers=["목적·요구","참여·대화","결정·규칙","실행·검증·수정"];
- const all=state.events;
- $("#traceGrid").innerHTML=headers.map((h,i)=>'<div class="trace-col"><div class="trace-col-head">'+h+'</div>'+all.filter(x=>groupOf(x)===i).map(x=>'<button class="trace-node '+(x.id===selected?"active":"")+'" data-map-event="'+E(x.id)+'"><span class="tiny mono">'+E(x.id)+'</span><b>'+E(x.title)+'</b><small>'+E(x.from)+' → '+E(x.to)+'</small><small>근거: '+E(x.parent||"시작점")+'</small></button>').join("")+'</div>').join("");
- const current=getEvent(selected);
+ const all=state.events, current=getEvent(selected), assigned=flowAssignments(), ancestors=flowAncestors(current), ancestry=new Set(ancestors.map(e=>e.id));
+ const topicFilter=$("#flowTopicFilter").value, q=$("#flowSearch").value.trim().toLowerCase();
+ const unmatched=all.filter(e=>assigned.get(e.id)==="UNASSIGNED");
+ const topics=unmatched.length?[...DEVFLOW.topics,{id:"UNASSIGNED",title:"미분류 기록",description:"개발 작업 연결 필요",workstreams:[{id:"UNASSIGNED",title:"추가 기록",stage:"S00",next:"주제와 개발 작업을 선택"}]}]:DEVFLOW.topics;
+ let visibleCount=0, visibleLaneCount=0;
+ const view=$("#flowViewport"), prevLeft=view.scrollLeft, prevTop=view.scrollTop;
+ $("#traceGrid").innerHTML=topics.filter(t=>!topicFilter||t.id===topicFilter).map(t=>{
+  const lanes=t.workstreams.map(w=>{
+   const events=all.filter(e=>assigned.get(e.id)===w.id);
+   const matches=!q||[t.title,w.title,w.next,...events.map(e=>JSON.stringify(e))].join(" ").toLowerCase().includes(q);
+   if(!matches)return "";
+   visibleCount+=events.length;visibleLaneCount++;
+   const stage=STAGES.find(s=>s.id===w.stage), last=events.at(-1), status=last?last.status:"대기";
+   const head='<div class="flow-work"><span class="tiny mono">'+E(w.stage)+' · '+E(w.id)+'</span><b>'+E(w.title)+'</b><div class="flow-meta">'+tag(status,tone(status))+'</div><div class="flow-work-actions"><span class="tiny">'+events.length+'건</span><button class="flow-work-add" data-workstream="'+E(w.id)+'">+ 기록</button></div></div>';
+   const eventCards=events.map(e=>'<button type="button" class="flow-card '+(e.id===selected?"selected ":"")+(ancestry.has(e.id)?"in-lineage":"")+'" data-map-event="'+E(e.id)+'" data-kind="'+E(e.kind)+'" aria-label="'+E(e.id+" "+e.title)+'"><div class="flow-card-top"><span>'+E(e.date||"일시 미기입")+'</span><span class="mono">'+E(e.id)+'</span></div><h3>'+E(e.title)+'</h3><span class="flow-meta">'+E(e.from)+' → '+E(e.to)+'</span><div style="margin-top:5px">'+tag(TYPES[e.kind],"blue")+' '+tag(e.status,tone(e.status))+'</div><p>'+E(e.after||e.reason)+'</p><span class="flow-ref">설계: '+E(e.stage)+(e.promptId?' · '+E(e.promptId+' '+(e.version||"")):'')+'<br>근거: '+E(e.parent||"시작점")+'</span></button>').join("");
+   const next='<div class="flow-card pending"><span class="tiny">다음 확인 · 예정</span><h3>'+E(w.next||"후속 검증 범위 결정")+'</h3><span class="tiny">'+E(stage?.name||"작업 연결 필요")+'</span></div>';
+   return '<div class="flow-lane">'+head+eventCards+next+'</div>';
+  }).join("");
+  if(!lanes)return "";
+  return '<div class="flow-topic-group"><div class="flow-topic"><b>'+E(t.title)+'</b><span>'+E(t.description)+'</span></div><div class="flow-lanes">'+lanes+'</div></div>';
+ }).join("")||'<div class="flow-empty">조건에 해당하는 개발 작업이 없습니다.</div>';
+ view.scrollLeft=prevLeft;view.scrollTop=prevTop;flowZoomSet(flowZoom);
+ $("#flowCounts").textContent=visibleLaneCount+"개 개발 작업 · "+visibleCount+"개 기록";
+ flowInspector(current,assigned);
  if(!current){$("#lineage").innerHTML="기록을 선택하세요.";$("#childrenLine").textContent="";return;}
- const ancestors=[];let n=current;while(n){ancestors.unshift(n);n=getEvent(n.parent);}
  $("#lineage").innerHTML=ancestors.map((x,i)=>(i?'<span class="arrow">→</span>':"")+'<button class="'+(x.id===selected?"current":"")+'" data-map-event="'+E(x.id)+'"><span>'+E(x.id)+'</span>'+E(x.title)+'</button>').join("");
- const children=all.filter(e=>e.parent===current.id);
- $("#childrenLine").innerHTML="<strong>직접 후속 기록:</strong> "+(children.length?children.map(c=>idButton(c.id,c.id+" "+c.title)).join(" · "):"아직 없음");
+ const kids=all.filter(e=>e.parent===current.id);
+ $("#childrenLine").innerHTML="<strong>직접 후속 기록:</strong> "+(kids.length?kids.map(c=>idButton(c.id,c.id+" "+c.title)).join(" · "):"아직 없음");
 }
 function renderHistory(){
  const text=$("#search").value.trim().toLowerCase(),ty=$("#typeFilter").value,ag=$("#agentFilter").value,st=$("#stageFilter").value;
@@ -976,7 +1287,7 @@ function renderAll(){updateStorage();renderOverview();renderRoadmap();renderTest
 function selectEvent(id,scroll=false,reset=false){if(!getEvent(id))return;selected=id;if(reset){$("#search").value="";$("#typeFilter").value="";$("#agentFilter").value="";$("#stageFilter").value="";}if(location.hash!=="#trace")go("trace");renderMap();renderHistory();if(scroll)setTimeout(()=>$("#historySection").scrollIntoView({behavior:"smooth",block:"start"}),60);}
 function openForm(kind="general",pref={}){
  const f=$("#recordForm");f.reset();$("#formParent").innerHTML=opts(state.events.slice().reverse().map(e=>[e.id,e.id+" · "+e.title]),"없음 / 새 시작점");
- f.elements.kind.value=TYPES[kind]?kind:"general";f.elements.stage.value=pref.stage||"S00";f.elements.from.value=pref.from||"원장";f.elements.to.value=pref.to||"전체";f.elements.parent.value=pref.parent||"";f.elements.title.value=pref.title||"";f.elements.reason.value=pref.reason||"";f.elements.before.value=pref.before||"";f.elements.after.value=pref.after||"";f.elements.promptId.value=pref.promptId||"";f.elements.version.value=pref.version||"";f.elements.run.value=pref.run||"";f.elements.status.value=pref.status||"제안";f.elements.source.value=pref.source||"";f.elements.evidence.value=pref.evidence||"";
+ f.elements.workstream.value=pref.workstream||"";f.elements.kind.value=TYPES[kind]?kind:"general";f.elements.stage.value=pref.stage||"S00";f.elements.from.value=pref.from||"원장";f.elements.to.value=pref.to||"전체";f.elements.parent.value=pref.parent||"";f.elements.title.value=pref.title||"";f.elements.reason.value=pref.reason||"";f.elements.before.value=pref.before||"";f.elements.after.value=pref.after||"";f.elements.promptId.value=pref.promptId||"";f.elements.version.value=pref.version||"";f.elements.run.value=pref.run||"";f.elements.status.value=pref.status||"제안";f.elements.source.value=pref.source||"";f.elements.evidence.value=pref.evidence||"";
  $("#modalTitle").textContent=kind==="prompt"?"프롬프트 수정 기록":kind==="goal"?"목적 변경 기록":kind==="verification"?"검증 기록":"새 변경 기록";
  $("#recordDialog").showModal();f.elements.title.focus();
 }
@@ -1002,7 +1313,9 @@ document.addEventListener("click",e=>{
  if(b.dataset.event!==undefined)selectEvent(b.dataset.event,true,true);
  if(b.dataset.mapEvent!==undefined)selectEvent(b.dataset.mapEvent,false,true);
  if(b.dataset.listEvent!==undefined)selectEvent(b.dataset.listEvent,false,false);
- if(b.dataset.child!==undefined){const p=getEvent(b.dataset.child);openForm(p?.kind==="goal"?"goal":"general",{stage:p?.stage,parent:p?.id,to:p?.to,run:p?.run});}
+ if(b.dataset.child!==undefined){const p=getEvent(b.dataset.child);openForm("general",{stage:p?.stage,parent:p?.id,to:p?.to,run:p?.run,workstream:flowAssignments().get(p?.id)});}
+ if(b.dataset.review!==undefined){const p=getEvent(b.dataset.review);openForm("verification",{stage:p?.stage,parent:p?.id,to:p?.from,run:p?.run,workstream:flowAssignments().get(p?.id),title:"검토 요청 · "+p.title,status:"검증 대기"});}
+ if(b.dataset.workstream!==undefined){const w=workstreams().find(w=>w.id===b.dataset.workstream);if(w){const map=flowAssignments(),last=state.events.filter(e=>map.get(e.id)===w.id).at(-1);openForm("task",{stage:w.stage,parent:last?.id||"",title:"",workstream:w.id,to:"전체",status:"제안"});}}
  if(b.dataset.task!==undefined){const s=STAGES.find(x=>x.id===b.dataset.task);openForm("task",{stage:s.id,parent:state.events.filter(x=>x.stage===s.id).at(-1)?.id||s.parent,title:s.id+" · "+s.name});}
  if(b.dataset.agent!==undefined){go("trace");$("#search").value="";$("#typeFilter").value="";$("#stageFilter").value="";$("#agentFilter").value=b.dataset.agent;renderHistory();setTimeout(()=>$("#historySection").scrollIntoView({behavior:"smooth",block:"start"}),60);}
  if(b.dataset.test!==undefined){const t=TESTS.find(x=>x[0]===b.dataset.test);const stage=t[0]==="T10"?"S08":t[0]==="T09"?"S07":t[0]==="T08"?"S06":t[0]==="T07"?"S05":t[0]==="T06"?"S04":"S03";openForm("verification",{stage,parent:state.events.filter(x=>x.promptId===t[0]).at(-1)?.id||STAGES.find(s=>s.id===stage).parent,promptId:t[0],title:t[0]+" · "+t[1],status:"검증 대기",reason:"통과 조건: "+t[2]});}
@@ -1015,6 +1328,14 @@ $("#exportBtn").addEventListener("click",()=>{const data={...state,project:"ited
 $("#importBtn").addEventListener("click",()=>$("#importFile").click());
 $("#importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>20*1024*1024)throw Error("20MB 이하 JSON 파일을 사용하세요.");const d=validate(JSON.parse(await file.text()));const existing=state.events.filter(x=>!d.events.some(y=>y.id===x.id));const conflict=state.events.some(x=>{const y=d.events.find(z=>z.id===x.id);return y&&JSON.stringify(x)!==JSON.stringify(y);});if(conflict)throw Error("같은 기록 ID의 내용이 달라 충돌합니다. 기존 기록을 보호하기 위해 중단합니다.");if(existing.length&&!confirm("이 백업에는 현재 기록 "+existing.length+"건이 없습니다. 먼저 현재 JSON을 백업했는지 확인하세요. 현재 로컬 이력을 이 백업으로 교체할까요?"))return;if(!existing.length&&!confirm("선택한 JSON으로 로컬 설계 이력과 단계 상태를 불러올까요?"))return;state={schemaVersion:1,events:d.events,stageStatus:d.stageStatus};selected=state.events.at(-1)?.id||"EV-017";persist();renderAll();toast("설계 이력과 단계 상태를 불러왔습니다.");}catch(err){toast("불러오기 실패: "+err.message);}finally{e.target.value="";}});
 initStatic();renderAll();show(location.hash.slice(1)||"overview");
+$("#flowTopicFilter").addEventListener("change",renderMap);
+$("#flowSearch").addEventListener("input",renderMap);
+$("#flowReset").addEventListener("click",()=>{$("#flowTopicFilter").value="";$("#flowSearch").value="";renderMap();$("#flowViewport").scrollLeft=0;$("#flowViewport").scrollTop=0;});
+$("#flowMinus").addEventListener("click",()=>flowZoomSet(flowZoom-.1));
+$("#flowPlus").addEventListener("click",()=>flowZoomSet(flowZoom+.1));
+$("#flowFit").addEventListener("click",()=>{flowZoomSet(1);const view=$("#flowViewport"),canvas=$("#traceGrid");flowZoomSet(Math.min(1,(view.clientWidth-12)/Math.max(1,canvas.scrollWidth)));});
+$("#flowFocus").addEventListener("click",()=>{$("#flowTopicFilter").value="";$("#flowSearch").value="";renderMap();const n=document.querySelector(".flow-card.selected");if(n)n.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});});
+
 </script>
 </body>
 </html>

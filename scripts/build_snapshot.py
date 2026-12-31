@@ -20,10 +20,20 @@ for e in events:
         assert parent["id"] not in seen, f"Cyclic lineage: {e['id']}"
         seen.add(parent["id"])
         parent=by.get(parent.get("parent"))
+devflow=read("data/development/flow.json")
+workstreams=[w for t in devflow["topics"] for w in t["workstreams"]]
+assert len({w["id"] for w in workstreams})==len(workstreams), "Duplicate workstream ID"
+explicit_ids=[eid for w in workstreams for eid in w["eventIds"]]
+assert len(explicit_ids)==len(set(explicit_ids)), "Duplicate event assignment"
+assert all(eid in ids for eid in explicit_ids), "Unknown workstream event"
+stage_ids={s["id"] for s in project["stages"]}
+assert all(w["stage"] in stage_ids for w in workstreams), "Unknown workstream stage"
+wnames={w["id"] for w in workstreams}
+assert all(not e.get("workstream") or e["workstream"] in wnames for e in events), "Unknown event workstream"
 prompts=many("data/prompts")
 # Baseline prompt cards represent first versions. Later changes are separate immutable event records.
 baseline=[p for p in prompts if p["version"]=="v0.1"]
-data={"STAGES":project["stages"],"AGENTS":read("data/agents/roster.json"),"TESTS":project["tests"],"FLOW":project["flow"],"THEMES":project["themes"],"MODULES":read("curriculum/modules.json"),"PROMPTS":baseline,"BASE_EVENTS":events}
+data={"STAGES":project["stages"],"AGENTS":read("data/agents/roster.json"),"TESTS":project["tests"],"FLOW":project["flow"],"THEMES":project["themes"],"MODULES":read("curriculum/modules.json"),"PROMPTS":baseline,"BASE_EVENTS":events,"DEVFLOW":devflow}
 html=(root/"web/index.template.html").read_text(encoding="utf-8")
 for key,value in data.items():
     marker="__"+key+"_JSON__"

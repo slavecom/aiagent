@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "title": "개발 배치 플로우",
+  "topics": [
+    {"id":"TOP-01","title":"프로젝트 목적 · 설계 관리","description":"무엇을 만들고 왜 바꾸는지","workstreams":[
+      {"id":"WS-01","title":"브랜드·콘텐츠 목적","stage":"S00","eventIds":["EV-001","EV-007"],"next":"목적과 요일별 콘텐츠 기준 최종 확인"},
+      {"id":"WS-02","title":"개발 추적 · 교육과정","stage":"S00","eventIds":["EV-014","EV-017","EV-018","EV-019"],"next":"원장 검토 후 설계 기준선 확정"}
+    ]},
+    {"id":"TOP-02","title":"에이전트 역할","description":"담당과 작업 범위 결정","workstreams":[
+      {"id":"WS-03","title":"채널 역할 · GPT 이미지","stage":"S00","eventIds":["EV-002","EV-003"],"next":"모든 담당자 입력·출력·권한 재검토"},
+      {"id":"WS-04","title":"Claude 토론 정리","stage":"S04","eventIds":["EV-004","EV-016"],"next":"제안 프롬프트를 검증하고 배포 여부 결정"}
+    ]},
+    {"id":"TOP-03","title":"브랜드 · 블로그 디자인","description":"참고 사례에서 시안·규정으로","workstreams":[
+      {"id":"WS-05","title":"네이버 블로그 벤치마킹","stage":"S01","eventIds":["EV-013"],"next":"실제 운영 블로그 10~15개 추가 조사 및 비교"},
+      {"id":"WS-06","title":"브랜드 표기 · 이미지 규정","stage":"S02","eventIds":["EV-012","EV-015"],"next":"시안 3종 및 PC·모바일 디자인 가이드"}
+    ]},
+    {"id":"TOP-04","title":"연결 · 협업 규약","description":"실제 연결과 메시지 구별 검증","workstreams":[
+      {"id":"WS-07","title":"Slack 식별 · 메시지","stage":"S04","eventIds":["EV-005"],"next":"메시지 서명·발신·수신·중복 방지 시험"},
+      {"id":"WS-08","title":"버드 연결 · 메일 대안","stage":"S03","eventIds":["EV-011"],"next":"메일 수신·비공개 초안·회신 시험"}
+    ]},
+    {"id":"TOP-05","title":"콘텐츠 운영 · 승인","description":"소재 토론과 게시 전 검수","workstreams":[
+      {"id":"WS-09","title":"리서치 · 일일/주간 점검","stage":"S05","eventIds":["EV-008","EV-009"],"next":"후보 선정·토론·반론·정리 파일럿"},
+      {"id":"WS-10","title":"대표 승인 · 시안 수정","stage":"S06","eventIds":["EV-006"],"next":"미승인 게시 차단 및 승인 버전 확인"},
+      {"id":"WS-11","title":"일일 배치 · 성과 평가","stage":"S07","eventIds":[],"next":"콘텐츠 초안·품질 검수·승인 후 운영 파일럿"}
+    ]},
+    {"id":"TOP-06","title":"실행 환경 · 이전","description":"서버와 환경 독립성 확보","workstreams":[
+      {"id":"WS-12","title":"M1 시험 후 N100 이전","stage":"S03","eventIds":["EV-010"],"next":"CLI 환경, 권한, 복원·이전 조건 확인"}
+    ]},
+    {"id":"TOP-07","title":"교육과정 전환","description":"개발 기록을 학습 자료로 재구성","workstreams":[
+      {"id":"WS-13","title":"학습 모듈 · 실습 평가","stage":"S09","eventIds":[],"next":"검증된 개발 사례를 비식별화하여 수업화"}
+    ]}
+  ]
+}
