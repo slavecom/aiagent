@@ -1,0 +1,17 @@
+{
+  "id": "EV-010",
+  "parent": "EV-005",
+  "kind": "decision",
+  "stage": "S03",
+  "from": "원장",
+  "to": "GPT / Codex",
+  "title": "M1에서 시험 구축 후 N100으로 이전",
+  "status": "확인",
+  "date": "이 대화",
+  "reason": "처음부터 별도 장비를 구매하지 않고 현재 노트북에서 시험 구축 후 이식 가능하도록 설계.",
+  "before": "저사양 Mac mini 또는 N100 장비 검토",
+  "after": "현재 M1 MacBook에서 시험 구축 → 검증 후 N100 Linux 이전 후보",
+  "source": "이전 설계 논의/인수인계 요약. 대화 원문은 공개하지 않음.",
+  "evidence": "기기 종류 사용자 설명. 실행 환경과 실제 장비 이전은 미검증.",
+  "group": 3
+}

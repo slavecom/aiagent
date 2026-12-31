@@ -1,0 +1,17 @@
+{
+  "id": "EV-002",
+  "parent": "EV-001",
+  "kind": "decision",
+  "stage": "S00",
+  "from": "원장",
+  "to": "전체",
+  "title": "미디어별 담당자 구성",
+  "status": "합의",
+  "date": "이전 대화",
+  "reason": "뮤즈는 Instagram/Threads, 버드는 NAVER Blog, 피클은 당근. GPT·Claude·Gemini를 함께 참여시키기로 논의.",
+  "before": "채널 및 역할 미분리",
+  "after": "채널 담당자 + 리서치·이미지 제작·토론 정리 등 전문 역할 분리",
+  "source": "이전 설계 논의/인수인계 요약. 대화 원문은 공개하지 않음.",
+  "evidence": "채널 역할은 합의; CLI 연결 및 모든 세부 업무 범위 미확정.",
+  "group": 1
+}

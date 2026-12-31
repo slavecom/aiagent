@@ -1,0 +1,19 @@
+{
+  "id": "EV-018",
+  "parent": "EV-017",
+  "kind": "task",
+  "stage": "S00",
+  "from": "GPT / Codex",
+  "to": "원장",
+  "title": "GitHub 공개 설계 저장소 기반 구성",
+  "status": "확인",
+  "date": "2026-12-31",
+  "run": "DESIGN-v0.1",
+  "version": "v0.1",
+  "reason": "별도 저장소에서 HTML과 구조화된 기록을 지속적으로 관리하기로 함.",
+  "before": "독립 실행형 HTML",
+  "after": "GitHub에 공개용 HTML, 기록 데이터, 폴더 및 빌드 규칙 등록",
+  "source": "GitHub 저장소 공개 상태 확인; 원문 및 인증정보는 게시하지 않음.",
+  "evidence": "초기 파일 등록 작업. Pages 배포와 운영 시스템은 별도 검증.",
+  "group": 3
+}
