@@ -1,0 +1,18 @@
+{
+  "id": "EV-021",
+  "parent": "EV-002",
+  "workstream": "WS-03",
+  "stage": "S03",
+  "kind": "decision",
+  "title": "광고팀을 세 AI로 통합",
+  "before": "매체별 별도 에이전트",
+  "after": "Antigravity 조사, Codex 총괄·제작, Claude CLI 검토·정리. 원장 승인 후 직원이 수동 발행한다.",
+  "reason": "제작과 독립 검토의 책임을 구분한다.",
+  "date": "2026-12-31",
+  "version": "v0.3",
+  "status": "확인",
+  "from": "원장",
+  "to": "전체",
+  "source": "운영 전략 공개 요약",
+  "evidence": "운영 기준과 실제 자동화 검증은 별도로 관리한다."
+}
