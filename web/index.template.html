@@ -81,7 +81,7 @@
    <a href="#prompts"><span class="num">06</span> 목적·프롬프트 이력</a>
    <a href="#trace"><span class="num">07</span> 개발 배치 플로우</a>
   </nav>
-  <div class="side-foot"><strong>공개 설계 스냅샷 · v0.2</strong>GitHub 기준 데이터<br>로컬 변경은 초안 · JSON으로 백업</div>
+  <div class="side-foot"><strong>공개 설계 스냅샷 · v0.3</strong>GitHub 기준 데이터<br>로컬 변경은 초안 · JSON으로 백업</div>
  </aside>
  <main class="main">
   <header class="top"><div><strong id="crumb">전체 개요</strong><div class="tiny">itedunet / AI 광고팀 구축 프로젝트</div></div>
@@ -95,6 +95,13 @@
      <div><div class="eyebrow">현재 목표</div><h2 id="currentGoal">AI 광고팀의 협업 구조를 설계하고, 브랜드 품질을 안정적으로 유지한다.</h2><p id="currentGoalText">지역 AI·IT 정보와 교육 소식을 기반으로 콘텐츠 기획, 제작, 검토, 대표 승인, 채널별 게시, 성과 점검을 연결합니다.</p></div>
      <div class="hero-status"><span class="tag dark">현재 작업</span><strong id="activeStageText">S00 · 통합설계도 작성</strong><p class="muted" id="activeStageSub">먼저 전체 설계와 변경 추적 기준을 확정합니다.</p><button class="btn small" style="margin-top:12px" data-go="roadmap">작업 단계 보기</button></div>
     </div>
+    <div class="section"><div class="section-head"><h2>주간 편집표</h2><span class="tag blue">하루 4건 · 주 28건 · 30일 120건 목표</span></div>
+    <div class="grid g2"><div class="card"><h3>요일별 고정 주제</h3><div id="weekList"></div></div>
+    <div class="card"><h3>기본 매체별 하루 한 편</h3><p style="margin:10px 0">전날 조사한 후보 3~5개를 비교하고 매체마다 독자에게 맞는 소재와 형식을 고릅니다.</p>
+    <dl class="agent-fields"><div><dt>네이버 블로그</dt><dd>검색 질문에 답하는 긴 글과 실습 도표</dd></div><div><dt>인스타그램</dt><dd>표지와 단계별 카드뉴스로 한 가지 팁 전달</dd></div><div><dt>스레드</dt><dd>짧은 관점과 독자가 답할 수 있는 질문</dd></div><div><dt>당근</dt><dd>창원 생활권의 활용 사례와 상담 안내</dd></div></dl>
+    <p class="subtle">매체와 계정을 추가해도 기본 제작 목표는 그대로입니다. 원고 수와 계정별 게시 건수는 따로 집계합니다.</p></div></div></div>
+    <div class="section"><div class="section-head"><h2>광고팀과 일일 마케팅 일지</h2><button class="link-btn" data-go="agents">역할 상세 보기</button></div><div class="grid g3"><div class="card"><h3>Antigravity · 조사</h3><p>지역성·근거 URL·확인일을 기록하고 게시 후 실제 화면과 상담 유입을 분석합니다.</p></div><div class="card"><h3>Codex · 총괄과 제작</h3><p>세 AI의 토론을 진행하고 매체별 독립 원고와 이미지를 제작합니다.</p></div><div class="card"><h3>Claude CLI · 독립 검토</h3><p>출처를 교차 검증하고 발언·반론·합의 이유와 남은 쟁점을 정리합니다.</p></div></div>
+    <div class="callout">한국 시간 발행 예정일을 기준으로 매체별 원본·검토본·게시용 이미지를 일지에 남깁니다. NAS 수동 보관 시 날짜, 매체, 주제, 용도, 버전을 파일명에 기록합니다.</div></div>
     <div class="grid g4 section" id="stats"></div>
     <div class="section"><div class="section-head"><h2>이 프로젝트의 성공 조건</h2><span class="tiny">측정 방식은 운영 전 확정</span></div><div class="grid g3">
      <div class="card"><h3>브랜드 신뢰</h3><p>창원·마산·경남의 AI·IT 교육 정보원으로 자리 잡기. 일관된 디자인과 검증된 정보 사용.</p></div>
@@ -102,11 +109,12 @@
      <div class="card"><h3>재현 가능한 운영</h3><p>누가 어떤 판단을 했고 어떤 프롬프트로 결과가 달라졌는지 기록. 나중에 수업의 실습 자료로 재구성.</p></div>
     </div></div>
     <div class="section"><div class="section-head"><h2>지금까지 확인된 내용과 검증할 내용</h2></div><div class="grid g2">
-     <div class="card"><span class="tag green">확인된 사실 / 대화상 확정</span><ul class="clean"><li>Slack Slack 협업 채널 조회 및 뮤즈 글 작성 확인(12/29 인수인계 기준).</li><li>뮤즈와 대표가 같은 작성자 ID를 사용한 사례 확인.</li><li>현 노트북은 M1 MacBook이라고 원장님이 설명.</li><li>영문 브랜드 표기는 <strong>itedunet</strong> 소문자로 통일.</li><li>Claude는 토론을 정리하고, 해당 채널 담당자가 실제 게시물을 작성.</li><li>네이버 블로그 디자인은 실제 블로그 사례부터 조사.</li></ul></div>
-     <div class="card"><span class="tag amber">미검증 / 제안</span><ul class="clean"><li>버드의 Slack 로그인 실패: 공식 미지원으로 단정하지 않음. 네이버 메일 중계 가능성 검증.</li><li>뮤즈·피클·버드의 예약 조회 및 응답 능력, 앱 종료 시 동작, 중복 방지.</li><li>현재 M1에서 CLI 동작·인증 여부와 추후 N100 이전 가능성.</li><li>게시 빈도, 회의 시각·타임아웃·정원·정량 KPI의 최종 승인.</li><li>피클 알림·승인 경로의 본인 인증과 게시 전 안전장치.</li></ul></div>
+     <div class="card"><span class="tag green">현재 사용 가능</span><ul class="clean"><li>인사 바로 아래 독립 메뉴인 광고에서 주간 편집표와 일일 마케팅 일지를 연다.</li><li>계정 관리에서 매체와 여러 게시 계정을 등록한다. 중지한 계정의 과거 일지는 유지한다.</li><li>세 AI는 개별 실행을 확인했다. 실제 논의는 담당자가 일지에 입력한다.</li></ul></div>
+     <div class="card"><span class="tag amber">운영 검증 필요</span><ul class="clean"><li>세 AI의 자동 회의와 Slack 전송, NAS 자동 동기화는 연결 전이다.</li><li>네이버는 Mac mini에서 계정마다 직접 로그인한 후 개별 승인본만 발행을 시도한다. 실제 게시 성공 여부는 별도로 검증한다.</li><li>다른 매체는 각 발행 연동을 검증할 때까지 담당자가 승인본만 수동 게시한다.</li></ul></div>
     </div><div class="callout">현재 문서는 공개용 설계 초안입니다. GitHub에서 승인된 요약 데이터를 관리합니다. 이 HTML에서 추가한 기록은 로컬 초안이며 GitHub에 자동 커밋되지 않습니다. 실제 광고 집행·Slack 전송·앱 예약은 진행하지 않았습니다.</div></div>
     <div class="section"><div class="section-head"><h2>운영의 큰 흐름</h2><button class="link-btn" data-go="trace">배치 맵에서 상세 보기</button></div><div class="flowline" id="overviewFlow"></div></div>
-    <div class="section"><div class="section-head"><h2>현재 우선순위</h2></div><div class="grid g2"><div class="card"><h3>01. 설계 기준선 확정</h3><p>역할·단계·기록 구조를 먼저 확정하고 매 변경을 연결. 지금은 실제 자동화보다 설계를 우선합니다.</p><button class="btn small" data-go="prompts" style="margin-top:13px">변경 이력</button></div><div class="card"><h3>02. 실제 네이버 블로그 조사로 복귀</h3><p>기존 확인 사례를 토대로 추가 10~15개를 조사하고 PC·모바일을 비교합니다. 브랜드 시안 확정 후 에이전트 제작 규칙에 반영.</p><button class="btn small" data-go="roadmap" style="margin-top:13px">S01 확인</button></div></div></div>
+    <div class="section"><div class="section-head"><h2>계정별 승인 예시</h2><span class="tag blue">원고 1개 · 승인 2건</span></div>
+    <div class="grid g2"><div class="card"><h3>네이버 블로그 A</h3><p>원고 3판과 게시 이미지 승인 → A 전용 브라우저에서 발행 시도 → 게시 주소와 결과 기록</p></div><div class="card"><h3>네이버 블로그 B</h3><p>같은 원고 3판이라도 B 승인이 없으면 대기한다. 로그인 만료나 대상 불일치가 발생하면 멈춘다.</p></div></div><div class="callout">계정·원고·이미지가 바뀌면 다시 승인한다. 결과가 불명확하면 중복 게시를 막기 위해 게시 화면을 먼저 확인한다.</div></div>
    </section>
    <section class="page" id="roadmap">
     <div class="headline"><div><div class="eyebrow">IMPLEMENTATION ROADMAP</div><h1>구축 진행 단계</h1><p class="lede">작업을 작은 검증 단위로 나누고, 산출물과 통과 기준을 만족할 때만 다음 단계로 이동합니다. 상태를 변경하면 이력 레코드가 추가됩니다.</p></div><button class="btn" data-go="trace">진행 이력 보기</button></div>
@@ -115,29 +123,29 @@
     <div class="section"><div class="section-head"><h2>운영 검수 원칙</h2></div><div class="grid g2"><div class="card"><h3>실패 시</h3><p>중단 사유와 근거를 기록하고, 다음 단계에 자동 이동하지 않습니다. 같은 입력과 요청 ID로 재처리할 때 중복 실행을 막습니다.</p></div><div class="card"><h3>완료 시</h3><p>산출물 링크·버전·검증 일시·검증자를 남깁니다. 설계 확정 또는 구현 완료가 외부 게시 승인을 뜻하지 않습니다.</p></div></div></div>
    </section>
    <section class="page" id="agents">
-    <div class="headline"><div><div class="eyebrow">TEAM ARCHITECTURE</div><h1>에이전트 구성도</h1><p class="lede">에이전트는 각자의 전문 업무를 수행하고, 토론과 반론을 공유합니다. Slack은 협업 공간이며 실제 게시 권한의 주체와 승인 경로는 별도로 검증합니다.</p></div></div>
+    <div class="headline"><div><div class="eyebrow">TEAM ARCHITECTURE</div><h1>에이전트 구성도</h1><p class="lede">에이전트는 각자의 전문 업무를 수행하고, 토론과 반론을 공유합니다. 실제 논의는 일지에 남기고 원장이 게시 대상과 버전을 승인합니다.</p></div></div>
     <div class="card network">
      <div class="network-head"><div class="node"><h3>원장 · 대표 승인자</h3><p>목표·예산·브랜드·외부 게시 최종 승인 · 다른 에이전트가 자기 승인하지 못함</p></div></div><div class="network-line"></div>
-     <div class="network-hub"><strong>Slack Slack 협업 채널</strong><div class="subtle">토론 스레드 · 요청/응답 · 결정 기록 · 배치 상태 / 중계 후보: 네이버 메일 → 버드</div></div><div class="network-line"></div>
-     <div class="network-row"><div class="node"><h3>Gemini · 리서치</h3><p>소재 후보·출처·지역성 조사</p></div><div class="node"><h3>GPT / Codex · 제작·설계</h3><p>이미지·템플릿·시스템 설계 및 검증</p></div><div class="node"><h3>Claude · 토론 정리</h3><p>반론·합의·결정·검수 정리</p></div></div>
-     <div class="network-row"><div class="node"><h3>뮤즈 · SNS</h3><p>Instagram / Threads 채널별 기획·작성·게시 후보</p></div><div class="node"><h3>버드 · 블로그</h3><p>NAVER Blog 기획·작성 / Slack 직접 연결 미검증</p></div><div class="node"><h3>피클 · 당근</h3><p>당근 콘텐츠 운영 + 승인 알림·누락 점검 후보</p></div></div>
-     <div class="callout amber" style="margin-top:0">연결선은 논리적 업무 협업 관계이며 실제 API/CLI 연결 완료를 나타내지 않습니다. 같은 Slack 사용자 ID를 쓰는 앱은 본문 서명만으로 작성자나 대표 승인 여부를 인증할 수 없습니다.</div>
+     <div class="network-hub"><strong>LMS · 일일 마케팅 일지</strong><div class="subtle">발행 예정일 → 매체 → 계정별 승인과 결과</div></div><div class="network-line"></div>
+     <div class="network-row"><div class="node"><h3>Antigravity</h3><p>후보 조사 · 성과 분석</p></div><div class="node"><h3>Codex</h3><p>총괄 · 토론 진행 · 원고와 이미지</p></div><div class="node"><h3>Claude CLI</h3><p>독립 검토 · 반론과 합의 정리</p></div></div>
+
+     <div class="callout">토론의 합의와 원장의 발행 승인은 별개다. 승인한 계정과 버전만 발행 대상으로 삼는다.</div>
     </div>
     <div class="section"><div class="section-head"><h2>역할 명세</h2><span class="tiny">확정 범위와 제안 범위 분리</span></div><div id="agentCards" class="grid g3"></div></div>
-    <div class="section"><div class="section-head"><h2>메시지 및 합의 규약 (초안)</h2></div><div class="grid g2"><div class="card"><h3>발신자와 수신자가 명확한 메시지</h3><pre class="code">[FROM:뮤즈][TO:ALL][TYPE:의견]
+    <div class="section"><div class="section-head"><h2>메시지 및 합의 규약 (초안)</h2></div><div class="grid g2"><div class="card"><h3>발신자와 수신자가 명확한 메시지</h3><pre class="code">[FROM:Antigravity][TO:ALL][TYPE:의견]
 [RUN:AD-YYYYMMDD-01][MSG:M001][REPLY:없음]
 네이버에는 후보 2번을 추천합니다.
 근거: 검색형 정보성 소재입니다.
 
-[FROM:Claude][TO:뮤즈][TYPE:질문]
+[FROM:Claude CLI][TO:Antigravity][TYPE:질문]
 [RUN:AD-YYYYMMDD-01][MSG:M002][REPLY:M001]
-어떤 출처를 사용할지 제안해 주세요.</pre><p class="tiny">예시 메시지입니다. 실제 Slack 전송 기록이 아닙니다.</p></div><div class="card"><h3>토론 종료·승인 규칙</h3><ul class="clean"><li>플랫폼별 후보를 전원이 비교하고 의견/반론/질문을 남깁니다.</li><li>의견 변경과 미해결 쟁점은 같은 RUN의 스레드에서 추적합니다.</li><li>참여자 모두 합의·검토 완료 표시 또는 예외를 대표가 판단. 무응답은 찬성이 아닙니다.</li><li>Claude가 합의 및 남은 반론을 정리하고, 각 채널 담당자가 콘텐츠를 제작합니다.</li><li>대표의 인증된 승인 전 외부 게시 금지. 승인 대기·만료·재수정은 상태로 기록.</li></ul></div></div></div>
+어떤 출처를 사용할지 제안해 주세요.</pre><p class="tiny">예시 메시지입니다. 실제 Slack 전송 기록이 아닙니다.</p></div><div class="card"><h3>토론 종료·승인 규칙</h3><ul class="clean"><li>플랫폼별 후보를 전원이 비교하고 의견/반론/질문을 남깁니다.</li><li>의견 변경과 미해결 쟁점은 같은 RUN의 스레드에서 추적합니다.</li><li>참여자 모두 합의·검토 완료 표시 또는 예외를 대표가 판단. 무응답은 찬성이 아닙니다.</li><li>Claude CLI가 합의와 반론을 정리하고 Codex가 콘텐츠를 제작합니다.</li><li>대표의 인증된 승인 전 외부 게시 금지. 승인 대기·만료·재수정은 상태로 기록.</li></ul></div></div></div>
    </section>
    <section class="page" id="development">
-    <div class="headline"><div><div class="eyebrow">AGENT DEVELOPMENT</div><h1>에이전트 개발 진행</h1><p class="lede">도구 연결, 메시지 식별, 권한, 기능별 시험을 별도 관리합니다. 현재는 개발 전·검증 준비 단계입니다.</p></div><button class="btn primary" data-add="verification">+ 검증 기록</button></div>
-    <div class="table-wrap"><table><thead><tr><th>에이전트</th><th>실행 예상 위치</th><th>현재 연결 상태</th><th>첫 검증 작업</th><th>통과 증거</th></tr></thead><tbody id="devTable"></tbody></table></div>
+    <div class="headline"><div><div class="eyebrow">AGENT DEVELOPMENT</div><h1>에이전트 개발 진행</h1><p class="lede">도구 연결, 메시지 식별, 권한, 기능별 시험을 별도 관리합니다. 개별 실행과 매체별 자동 발행 시험을 구분합니다.</p></div><button class="btn primary" data-add="verification">+ 검증 기록</button></div>
+    <div class="table-wrap"><table><thead><tr><th>에이전트</th><th>실행 위치</th><th>현재 연결 상태</th><th>첫 검증 작업</th><th>통과 증거</th></tr></thead><tbody id="devTable"></tbody></table></div>
     <div class="section"><div class="section-head"><h2>검증 시험 매트릭스</h2><span class="tiny">기능별 결과를 기록으로 연결</span></div><div class="table-wrap"><table><thead><tr><th>시험 ID</th><th>검증 항목</th><th>통과 조건</th><th>현재 상태</th><th>기록</th></tr></thead><tbody id="testTable"></tbody></table></div></div>
-    <div class="section"><div class="section-head"><h2>서버 구축 후보 · M1 → N100</h2><span class="tag amber">구현 전</span></div><div class="grid g3"><div class="card"><h3>현재 M1 맥북</h3><p>실행 환경과 CLI 설치·로그인 가능 여부부터 확인. 메모리·디스크·절전·백그라운드 실행 테스트.</p><p class="tiny">M1은 사용자 설명. 실제 상세 사양 미검증.</p></div><div class="card"><h3>공통 실행 계층</h3><p>Slack 수신/요청 라우팅, 예약 실행, 승인 검증, SQLite 상태·이력, 로그 및 산출물 경로. macOS/Linux 이식 가능한 구성으로 분리.</p></div><div class="card"><h3>추후 N100 Linux</h3><p>환경 변수·DB·프롬프트 버전·파일·스케줄을 복원 후 동일 시험 수행. CLI·구독 이용조건 및 성능 확인 전 구매·이전 보류.</p></div></div><div class="callout">현재 HTML은 서버 자체가 아닙니다. 이 단계의 목표는 실제 구축 전에 구현 범위와 시험 기준을 정하는 것입니다.</div></div>
+    <div class="section"><div class="section-head"><h2>실행 환경과 기록 위치</h2></div><div class="grid g3"><div class="card"><h3>Mac mini</h3><p>세 AI 실행과 계정별 브라우저 로그인. 추가 인증은 당사자가 처리한다.</p></div><div class="card"><h3>스마트LMS</h3><p>매체·계정·토론·원고·검토 결과를 관리한다. 실제 계정은 공개 설계도에 기록하지 않는다.</p></div><div class="card"><h3>NAS</h3><p>발행 예정일과 매체에 따라 원본·검토본·게시용을 수동 보관한다. 자동 동기화는 추후 검증한다.</p></div></div></div>
     <div class="section"><div class="section-head"><h2>네이버 블로그 브랜드 작업</h2><span class="tag blue">다음 선행 과제 S01</span></div><div class="card"><p>실제 네이버 블로그에서 직접 참고할 4곳은 확인했습니다. 추가 10~15곳·모바일 화면·itedunet 기존 화면 비교는 아직 진행 전입니다.</p><div class="table-wrap" style="margin-top:13px"><table><thead><tr><th>실제 블로그</th><th>확인한 참고 요소</th></tr></thead><tbody><tr><td><a href="https://blog.naver.com/goodee0205" target="_blank" rel="noopener noreferrer">구디아카데미</a></td><td>교육과정·프로젝트·수강후기 메뉴, AI/산업 콘텐츠</td></tr><tr><td><a href="https://blog.naver.com/mac_1355" target="_blank" rel="noopener noreferrer">KH정보교육원AX</a></td><td>전문 교육기관 이미지, 갤러리형 게시물</td></tr><tr><td><a href="https://blog.naver.com/sicareers" target="_blank" rel="noopener noreferrer">쎄트렉아이</a></td><td>홈페이지형 배너·메뉴·외부 링크</td></tr><tr><td><a href="https://blog.naver.com/businessinsight" target="_blank" rel="noopener noreferrer">인터비즈</a></td><td>지식 콘텐츠 브랜드, 타이포그래피</td></tr></tbody></table></div><p class="tiny" style="margin-top:10px">이전 대화에서 PC 메인 화면을 열어 확인한 내용을 기록했습니다. 검색 성과·운영 품질 수치는 검증하지 않았습니다.</p></div></div>
    </section>
    <section class="page" id="curriculum">
@@ -150,7 +158,7 @@
    <section class="page" id="prompts">
     <div class="headline"><div><div class="eyebrow">DESIGN LINEAGE</div><h1>목적·프롬프트 변경 이력</h1><p class="lede">목적, 변경 이유, 수정 전후 문구, 관련 에이전트·결정·검증을 연결합니다. 공개 승인된 요약·설계 기준선만 표시하며 대화 원문과 인증 정보는 저장소에 넣지 않습니다.</p></div><div class="controls"><button class="btn" data-add="goal">+ 목적 변경</button><button class="btn primary" data-add="prompt">+ 프롬프트 변경</button></div></div>
     <div class="section" style="margin-top:0"><div class="section-head"><h2>목적 변화 계보</h2><span class="tiny">선택하면 상세 기록 열기</span></div><div id="goalLine" class="flowline"></div></div>
-    <div class="section"><div class="section-head"><h2>초기 프롬프트 기준선</h2><span class="tag amber">제안 v0.1 · 배포 전</span></div><div id="promptCards" class="grid g2"></div><div class="callout">아래 이력에 기록된 과거 발언은 대화상 결정·요청이며, 과거 에이전트 설정에 실제 배포된 프롬프트 전문은 확인되지 않았습니다. 기준선은 이 HTML 작성 시 제안한 새 초안입니다.</div></div>
+    <div class="section"><div class="section-head"><h2>세 AI 운영 프롬프트</h2><span class="tag amber">제안 v0.3 · 배포 전</span></div><div id="promptCards" class="grid g2"></div><div class="callout">아래 이력에 기록된 과거 발언은 대화상 결정·요청이며, 과거 에이전트 설정에 실제 배포된 프롬프트 전문은 확인되지 않았습니다. 기준선은 이 HTML 작성 시 제안한 새 초안입니다.</div></div>
     <div class="section"><div class="section-head"><h2>수정 전 ↔ 수정 후</h2><span class="tiny">기록에 입력된 원문 기준</span></div><div id="promptDiffList" class="grid"></div></div>
     <div class="section"><div class="section-head"><h2>변경 기록 규정</h2></div><div class="card"><div class="grid g2"><div><h3>변경 전</h3><ul class="clean"><li>목적 ID·관련 단계·기존 규칙 ID</li><li>실제 사용 중인 프롬프트 전문 및 버전</li><li>변경 근거: 사용자 발언, 평가 결과, 반론</li></ul></div><div><h3>변경 후</h3><ul class="clean"><li>수정 프롬프트 전문·버전 및 영향 범위</li><li>검증할 시험, 결과 링크, 승인 여부</li><li>이전 기록을 수정하지 않고 부모 ID로 연결</li></ul></div></div></div></div>
    </section>
@@ -163,7 +171,7 @@
      <div class="flow-lineage-box"><h3>선택 기록의 실제 부모 계보</h3><div id="lineage" class="lineage"></div><div id="childrenLine" class="tiny"></div></div>
     </div>
     <div class="callout" style="margin-top:12px">카드를 누르면 오른쪽 상세에서 변경 전후와 검증 상태를 볼 수 있습니다. 새로 추가한 기록은 기존 카드에 연결되는 로컬 초안입니다. 공개 가능한 요약을 검토한 뒤 GitHub 데이터에 등록하고 스냅샷을 다시 배포합니다.</div>
-    <details class="flow-op"><summary>참고 · 일일 광고 운영 배치 흐름 (구축 예정)</summary><div class="flow-op-body"><div class="flowline" id="batchFlow"></div><div class="grid g2" style="margin-top:10px"><div class="card"><h3>일일 운영</h3><p>다음 날 테마에 맞는 후보 3~5개를 Gemini가 조사 → 각 매체에 적합한 소재를 토론하고 합의 → 제작·검수·승인 대기. 회의 중 10분·그 외 1시간 간격 조회는 제안이며 실제 능력 검증 후 확정.</p></div><div class="card"><h3>주간 점검</h3><p>요일 주제별 소재의 적합성, 글 구성·디자인 규정, 성과 지표와 개선점을 함께 검토. 다음 주 후보 조사의 기준을 변경 이력으로 남김. 발행 건수 기준·구체 시간은 확정 전.</p></div></div><div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>요일</th><th>콘텐츠 테마 후보</th><th>선정 및 검증 기준</th></tr></thead><tbody id="themes"></tbody></table></div></div></details>
+    <details class="flow-op" open><summary>일일 광고 운영과 주간 점검</summary><div class="flow-op-body"><div class="flowline" id="batchFlow"></div><p>주간 회의에서 매체별 조회·저장·댓글·상담과 등록 전환을 확인하고 다음 주의 소재와 형식을 조정한다. 집계할 수 없는 값은 미확인으로 남긴다.</p><div class="table-wrap"><table><thead><tr><th>요일</th><th>고정 주제</th><th>검증 기준</th></tr></thead><tbody id="themes"></tbody></table></div></div></details>
     
 <div class="section" id="historySection"><div class="section-head"><h2>전체 변경·대화 요약 기록</h2><span class="tiny" id="eventCount"></span></div><div class="filters"><input type="search" id="search" placeholder="기록 ID, 키워드, 근거 검색" aria-label="기록 검색"><select id="typeFilter" aria-label="기록 유형"></select><select id="agentFilter" aria-label="에이전트 필터"></select><select id="stageFilter" aria-label="단계 필터"></select></div><div class="history-layout"><div id="eventList" class="event-list"></div><div id="eventDetail" class="card detail" aria-live="polite"></div></div></div>
     <div class="section"><div class="section-head"><h2>이력 데이터 구조 (향후 서버 연동)</h2></div><div class="grid g2"><div class="card"><h3>변경 이벤트</h3><pre class="code">{
@@ -218,7 +226,7 @@ const MODULES=__MODULES_JSON__;
 const PROMPTS=__PROMPTS_JSON__;
 const BASE_EVENTS=__BASE_EVENTS_JSON__;
 const DEVFLOW=__DEVFLOW_JSON__;
-const PEOPLE=["원장","GPT / Codex","Claude","Gemini","뮤즈","버드","피클","전체","Gemini · 전체","버드 · GPT / Codex","GPT / Codex · 전체","시스템"];
+const PEOPLE=["원장","Codex","Claude CLI","Antigravity","담당 직원","전체","시스템"];
 const STATUSES=["대기","진행 중","검증 대기","완료","보류"];
 const PAGES=[["overview","전체 개요"],["roadmap","구축 진행 단계"],["agents","에이전트 구성도"],["development","에이전트 개발"],["curriculum","교육과정 전환"],["prompts","목적·프롬프트 이력"],["trace","개발 배치 플로우"]];
 const KEY="itedunet-ad-team-design-public-v01";
@@ -231,6 +239,14 @@ function validate(d){
   if(!x||typeof x.id!=="string"||!x.id||ids.has(x.id)||!Object.hasOwn(TYPES,x.kind)||!STAGES.some(s=>s.id===x.stage)||typeof x.title!=="string"||typeof x.reason!=="string"||typeof x.from!=="string"||typeof x.to!=="string")throw Error("이벤트 형식 또는 ID가 올바르지 않습니다.");
   for(const k of ["parent","status","date","run","promptId","version","before","after","source","evidence","workstream"])if(x[k]!=null&&typeof x[k]!=="string")throw Error("이벤트 필드 형식이 올바르지 않습니다.");
   ids.add(x.id);
+ }
+ // Preserve local drafts and custom stage choices from snapshots through v0.2.
+ if(BASE_EVENTS.slice(0,19).every(e=>ids.has(e.id)) && !ids.has("EV-020")){
+  for(const b of BASE_EVENTS.slice(19)){
+   if(ids.has(b.id))throw Error("새 기준선과 기록 ID가 충돌합니다.");
+   d.events.push(structuredClone(b));ids.add(b.id);
+  }
+  for(const s of STAGES)if(d.stageStatus[s.id]===(s.id==="S00"?"진행 중":"대기"))d.stageStatus[s.id]=s.status;
  }
  if(BASE_EVENTS.some(b=>!ids.has(b.id)))throw Error("초기 기준선의 기록이 누락되어 있습니다.");
  for(const b of BASE_EVENTS){const matched=d.events.find(x=>x.id===b.id);if(Object.keys(b).some(k=>matched[k]!==b[k]))throw Error("기준선 원본이 변경되어 있습니다. 원본을 보존하고 후속 이력을 추가해야 합니다.");}
@@ -252,9 +268,10 @@ function nowKST(){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Seoul",
 function newId(){let id;do{id="EV-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}while(getEvent(id));return id}
 function flowHTML(list){return list.map((f,i)=>'<div class="flowstep '+(f[3]||"")+'"><span class="tiny">'+E(f[1])+'</span><b>'+E(f[0])+'</b><small>'+E(f[2])+'</small></div>').join("")}
 function initStatic(){
- $("#mobileNav").innerHTML=opts(PAGES);$("#flowTopicFilter").innerHTML=opts(DEVFLOW.topics.map(t=>[t.id,t.title]),"전체 주제");$("#formWorkstream").innerHTML=opts(workstreams().map(w=>[w.id,w.id+" "+w.title]),"부모 기록 / 단계로 자동 연결");$("#typeFilter").innerHTML=opts(Object.entries(TYPES),"전체 유형");$("#agentFilter").innerHTML=opts(PEOPLE,"전체 에이전트");$("#stageFilter").innerHTML=opts(STAGES.map(s=>[s.id,s.id+" "+s.name]),"전체 단계");
+ $("#mobileNav").innerHTML=opts(PAGES);$("#flowTopicFilter").innerHTML=opts(DEVFLOW.topics.map(t=>[t.id,t.title]),"전체 주제");$("#formWorkstream").innerHTML=opts(workstreams().map(w=>[w.id,w.id+" "+w.title]),"부모 기록 / 단계로 자동 연결");$("#typeFilter").innerHTML=opts(Object.entries(TYPES),"전체 유형");$("#agentFilter").innerHTML=opts([...new Set([...PEOPLE,...BASE_EVENTS.flatMap(e=>[e.from,e.to])])],"전체 에이전트");$("#stageFilter").innerHTML=opts(STAGES.map(s=>[s.id,s.id+" "+s.name]),"전체 단계");
  $("#formKind").innerHTML=opts(Object.entries(TYPES));$("#formStage").innerHTML=opts(STAGES.map(s=>[s.id,s.id+" "+s.name]));$("#formFrom").innerHTML=opts(PEOPLE);$("#formTo").innerHTML=opts(PEOPLE);
  $("#overviewFlow").innerHTML=flowHTML(FLOW);$("#batchFlow").innerHTML=flowHTML(FLOW);
+ $("#weekList").innerHTML=THEMES.map(t=>'<div style="display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)">'+tag(t[0],"blue")+'<strong>'+E(t[1])+'</strong></div>').join("");
  $("#themes").innerHTML=THEMES.map(t=>"<tr>"+t.map(a=>"<td>"+E(a)+"</td>").join("")+"</tr>").join("");
  $("#agentCards").innerHTML=AGENTS.map(a=>'<div class="card agent-card"><div class="agent-head"><span class="avatar">'+E(a.short)+'</span><div><h3>'+E(a.id)+'</h3><span class="subtle">'+E(a.role)+'</span></div></div><div>'+tag(a.confirmed,a.tone)+'</div><dl class="agent-fields"><div><dt>실행 위치</dt><dd>'+E(a.where)+'</dd></div><div><dt>입력</dt><dd>'+E(a.input)+'</dd></div><div><dt>산출물</dt><dd>'+E(a.output)+'</dd></div><div><dt>제약</dt><dd>'+E(a.limit)+'</dd></div></dl><button class="btn small" data-agent="'+E(a.id)+'">이 에이전트 기록</button></div>').join("");
  $("#devTable").innerHTML=AGENTS.map(a=>'<tr><td>'+E(a.id)+'</td><td>'+E(a.where)+'</td><td>'+tag(a.confirmed,a.tone)+'</td><td>'+E(a.test)+'</td><td>'+E(a.proof)+'</td></tr>').join("");

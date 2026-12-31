@@ -31,8 +31,8 @@ assert all(w["stage"] in stage_ids for w in workstreams), "Unknown workstream st
 wnames={w["id"] for w in workstreams}
 assert all(not e.get("workstream") or e["workstream"] in wnames for e in events), "Unknown event workstream"
 prompts=many("data/prompts")
-# Baseline prompt cards represent first versions. Later changes are separate immutable event records.
-baseline=[p for p in prompts if p["version"]=="v0.1"]
+# Select the current proposal and retain all prior versions on disk.
+baseline=[p for p in prompts if p["version"]=="v"+project["snapshotVersion"]]
 data={"STAGES":project["stages"],"AGENTS":read("data/agents/roster.json"),"TESTS":project["tests"],"FLOW":project["flow"],"THEMES":project["themes"],"MODULES":read("curriculum/modules.json"),"PROMPTS":baseline,"BASE_EVENTS":events,"DEVFLOW":devflow}
 html=(root/"web/index.template.html").read_text(encoding="utf-8")
 for key,value in data.items():
